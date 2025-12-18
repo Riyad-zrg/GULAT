@@ -69,12 +69,12 @@ metadata/_edit_lock_ = true
 remote_path = NodePath("../Camera2D")
 metadata/_edit_lock_ = true
 
-[node name="Hitbox Debout" type="CollisionShape2D" parent="."]
+[node name="CollisionStand" type="CollisionShape2D" parent="."]
 position = Vector2(1.5, -1.5)
 shape = SubResource("RectangleShape2D_heb7p")
 metadata/_edit_lock_ = true
 
-[node name="Hitbox crouch" type="CollisionShape2D" parent="."]
+[node name="CollisionCrouch" type="CollisionShape2D" parent="."]
 position = Vector2(11, 16)
 shape = SubResource("RectangleShape2D_jxp3a")
 metadata/_edit_lock_ = true
