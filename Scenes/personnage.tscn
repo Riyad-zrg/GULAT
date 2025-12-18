@@ -41,7 +41,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y2ybk")
 }],
-"loop": true,
+"loop": false,
 "name": &"crouch",
 "speed": 10.0
 }]
@@ -58,7 +58,8 @@ script = ExtResource("1_f3wt4")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5k63t")
 animation = &"crouch"
-frame_progress = 0.842805
+frame = 4
+frame_progress = 1.0
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="."]

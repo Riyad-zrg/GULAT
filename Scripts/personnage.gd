@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-const SPEED := 200.0
-const CROUCH_SPEED := 90.0
+const SPEED := 250.0
+const CROUCH_SPEED := 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col_stand: CollisionShape2D = $CollisionStand
@@ -13,8 +13,8 @@ func _ready() -> void:
 	_apply_crouch(false)
 
 func _physics_process(delta: float) -> void:
-	var dir := Input.get_axis("move_left", "move_right")
-	var want_crouch := Input.is_action_pressed("crouch")
+	var dir := Input.get_axis("ui_left", "ui_right")
+	var want_crouch := Input.is_action_pressed("ui_down")
 
 	if want_crouch != is_crouching:
 		_apply_crouch(want_crouch)
