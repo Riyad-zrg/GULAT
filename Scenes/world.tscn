@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqtqnw47xy7u4"]
+
+[ext_resource type="PackedScene" uid="uid://cr7rkdhi3jl7m" path="res://Scenes/fight_zone.tscn" id="1_a02cp"]
+
+[node name="World" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="FightZone" type="Node" parent="."]
+
+[node name="FightZoneTile" parent="FightZone" instance=ExtResource("1_a02cp")]
+position = Vector2(300, 75)
+
+[node name="FightZoneTile2" parent="FightZone" instance=ExtResource("1_a02cp")]
+position = Vector2(200, 75)
+
+[node name="FightZoneTile3" parent="FightZone" instance=ExtResource("1_a02cp")]
+position = Vector2(100, 75)
+
+[node name="FightZoneTile4" parent="FightZone" instance=ExtResource("1_a02cp")]
+position = Vector2(0, 75)
+
+[node name="FightZoneTile5" parent="FightZone" instance=ExtResource("1_a02cp")]
+position = Vector2(-100, 75)
+
+[node name="FightZoneTile6" parent="FightZone" instance=ExtResource("1_a02cp")]
+position = Vector2(-200, 75)
+
+[node name="FightZoneTile7" parent="FightZone" instance=ExtResource("1_a02cp")]
+position = Vector2(-300, 75)
