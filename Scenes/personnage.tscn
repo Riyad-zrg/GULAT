@@ -1,33 +1,64 @@
-[gd_scene load_steps=6 format=3 uid="uid://dnlv8ry5jiplp"]
+[gd_scene load_steps=11 format=3 uid="uid://dnlv8ry5jiplp"]
 
-[ext_resource type="Script" uid="uid://fa0mpwmlit33" path="res://Scripts/personnage.gd" id="1_f3wt4"]
-[ext_resource type="Texture2D" uid="uid://2t8vt3u5lqnc" path="res://Assets/img/tile_0002.png" id="2_o262q"]
-[ext_resource type="Texture2D" uid="uid://bgbkd1hya2tp7" path="res://Assets/img/tile_0003.png" id="3_qai3s"]
+[ext_resource type="Script" uid="uid://bedixqqbcmin" path="res://Scripts/personnage.gd" id="1_f3wt4"]
+[ext_resource type="Texture2D" uid="uid://cjgnb0mqnqadw" path="res://Assets/Sprite/standing_to_crouch.png" id="2_jxp3a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o262q"]
+atlas = ExtResource("2_jxp3a")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qai3s"]
+atlas = ExtResource("2_jxp3a")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5k63t"]
+atlas = ExtResource("2_jxp3a")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ab56"]
+atlas = ExtResource("2_jxp3a")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2ybk"]
+atlas = ExtResource("2_jxp3a")
+region = Rect2(384, 0, 96, 96)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5k63t"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_o262q")
+"texture": SubResource("AtlasTexture_o262q")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_qai3s")
+"texture": SubResource("AtlasTexture_qai3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5k63t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ab56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2ybk")
 }],
 "loop": true,
-"name": &"default",
-"speed": 6.0
+"name": &"crouch",
+"speed": 10.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o262q"]
-radius = 8.0
-height = 24.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heb7p"]
+size = Vector2(41, 79)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxp3a"]
+size = Vector2(58, 44)
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_f3wt4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5k63t")
-frame_progress = 0.870154
+animation = &"crouch"
+frame_progress = 0.842805
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -38,7 +69,12 @@ metadata/_edit_lock_ = true
 remote_path = NodePath("../Camera2D")
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -1)
-shape = SubResource("CapsuleShape2D_o262q")
+[node name="Hitbox Debout" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, -1.5)
+shape = SubResource("RectangleShape2D_heb7p")
+metadata/_edit_lock_ = true
+
+[node name="Hitbox crouch" type="CollisionShape2D" parent="."]
+position = Vector2(11, 16)
+shape = SubResource("RectangleShape2D_jxp3a")
 metadata/_edit_lock_ = true

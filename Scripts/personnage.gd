@@ -1,25 +1,36 @@
 extends CharacterBody2D
 
+const SPEED := 200.0
+const CROUCH_SPEED := 90.0
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var col_stand: CollisionShape2D = $CollisionStand
+@onready var col_crouch: CollisionShape2D = $CollisionCrouch
 
+var is_crouching := false
+
+func _ready() -> void:
+	_apply_crouch(false)
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	var dir := Input.get_axis("move_left", "move_right")
+	var want_crouch := Input.is_action_pressed("crouch")
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if want_crouch != is_crouching:
+		_apply_crouch(want_crouch)
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+	var current_speed := CROUCH_SPEED if is_crouching else SPEED
+	velocity.x = dir * current_speed
 	move_and_slide()
+
+	if absf(dir) > 0.01:
+		sprite.flip_h = dir < 0.0
+
+	if is_crouching:
+		if sprite.animation != "crouch":
+			sprite.play("crouch")
+
+func _apply_crouch(value: bool) -> void:
+	is_crouching = value
+	col_stand.disabled = value
+	col_crouch.disabled = !value
