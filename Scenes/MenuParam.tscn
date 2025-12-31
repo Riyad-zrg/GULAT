@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3 uid="uid://5w25h3xnkrxk"]
+
+[ext_resource type="FontFile" uid="uid://b8v3ortvr82hc" path="res://Assets/oriental_chicken/Oriental Chicken.ttf" id="1_pbgqb"]
+[ext_resource type="Script" uid="uid://d21lfrtkstpax" path="res://Scenes/menu_param.gd" id="1_xextn"]
+[ext_resource type="Texture2D" uid="uid://h1b4g6hncka6" path="res://Assets/img/menuparam.png" id="2_xextn"]
+[ext_resource type="Texture2D" uid="uid://bx8hus8lv64r1" path="res://Assets/img/fermer.png" id="4_xextn"]
+
+[sub_resource type="Theme" id="Theme_7duuf"]
+default_font = ExtResource("1_pbgqb")
+default_font_size = 50
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_531ir"]
+texture = ExtResource("2_xextn")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7duuf"]
+bg_color = Color(0.59707934, 0.4188779, 0.16619647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MenuParam" type="Node2D"]
+script = ExtResource("1_xextn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = -5.0
+offset_top = -188.0
+offset_right = 1151.0
+offset_bottom = 690.0
+theme = SubResource("Theme_7duuf")
+theme_override_styles/panel = SubResource("StyleBoxTexture_531ir")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 286.0
+offset_right = 694.0
+offset_bottom = 337.0
+text = "Réglages"
+
+[node name="ButtonAudio" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 404.0
+offset_right = 729.0
+offset_bottom = 469.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_7duuf")
+text = "Audio"
+
+[node name="ButtonCommandes" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 505.0
+offset_right = 729.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_7duuf")
+text = "Commandes"
+
+[node name="ButtonRetour" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 713.0
+offset_top = 231.0
+offset_right = 806.0
+offset_bottom = 320.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+icon = ExtResource("4_xextn")
+flat = true

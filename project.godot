@@ -11,6 +11,6 @@ config_version=5
 [application]
 
 config/name="SAE_GULAT"
-run/main_scene="uid://bqtqnw47xy7u4"
-config/features=PackedStringArray("4.4", "Forward Plus")
+run/main_scene="uid://qqrt3fki6u0h"
+config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
