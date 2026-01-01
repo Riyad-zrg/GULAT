@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://qqrt3fki6u0h"]
+[gd_scene load_steps=10 format=3 uid="uid://qqrt3fki6u0h"]
 
 [ext_resource type="Texture2D" uid="uid://rdtcvd4lc5cd" path="res://Assets/img/fondmenu.png" id="1_5pqkb"]
 [ext_resource type="FontFile" uid="uid://b8v3ortvr82hc" path="res://Assets/oriental_chicken/Oriental Chicken.ttf" id="1_hkhis"]
 [ext_resource type="Script" uid="uid://ct4r4ng8pj70i" path="res://Scenes/menu_accueil.gd" id="1_mmkeh"]
 [ext_resource type="Texture2D" uid="uid://dm6nhp5mxtyvw" path="res://Assets/img/paramBouton.png" id="4_mmkeh"]
+[ext_resource type="Texture2D" uid="uid://b4niu148qcikk" path="res://Assets/img/Bouton.png" id="5_5csof"]
 [ext_resource type="PackedScene" uid="uid://5w25h3xnkrxk" path="res://Scenes/MenuParam.tscn" id="5_ux88n"]
 [ext_resource type="AudioStream" uid="uid://bkf5rl3lg15l7" path="res://Assets/audio/acceuil.mp3" id="6_ux88n"]
 
@@ -15,16 +16,15 @@ default_font_size = 100
 texture = ExtResource("1_5pqkb")
 
 [node name="MenuAccueil" type="Node2D"]
-position = Vector2(885, 384)
+position = Vector2(940, 759)
 script = ExtResource("1_mmkeh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 1151.0
-offset_bottom = 653.0
+offset_top = 1.0
+offset_right = 1149.0
+offset_bottom = 652.0
 theme = SubResource("Theme_5pqkb")
 theme_override_styles/panel = SubResource("StyleBoxTexture_fbys1")
 metadata/_edit_use_anchors_ = true
@@ -42,34 +42,44 @@ metadata/_edit_use_anchors_ = true
 [node name="ButtonQuit" type="Button" parent="CanvasLayer/Panel"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.000870322
-anchor_top = 0.10906298
-anchor_right = -0.000870322
-anchor_bottom = 0.10906298
+anchor_left = -0.05483026
+anchor_top = 0.12135176
+anchor_right = -0.054830287
+anchor_bottom = 0.12135176
 offset_left = 455.0
 offset_top = 437.0
 offset_right = 705.0
 offset_bottom = 514.0
+scale = Vector2(1.5, 1.5)
+focus_mode = 0
 theme_override_fonts/font = ExtResource("1_hkhis")
 theme_override_font_sizes/font_size = 40
 text = "Quitter"
+icon = ExtResource("5_5csof")
+flat = true
+icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="ButtonJouer" type="Button" parent="CanvasLayer/Panel"]
 custom_minimum_size = Vector2(10, 50)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.000870322
-anchor_top = -0.16589862
-anchor_right = -0.000870322
-anchor_bottom = -0.16589862
+anchor_left = -0.05570058
+anchor_top = -0.15975423
+anchor_right = -0.055700608
+anchor_bottom = -0.15975423
 offset_left = 455.0
 offset_top = 534.0
 offset_right = 705.0
 offset_bottom = 603.0
+scale = Vector2(1.5, 1.5)
+focus_mode = 0
 theme_override_fonts/font = ExtResource("1_hkhis")
 theme_override_font_sizes/font_size = 40
 text = "Jouer"
+icon = ExtResource("5_5csof")
+flat = true
+icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Panel"]
@@ -82,7 +92,7 @@ text = "Gulat Cat"
 metadata/_edit_use_anchors_ = true
 
 [node name="MenuParam" parent="CanvasLayer" instance=ExtResource("5_ux88n")]
-position = Vector2(11, 342)
+position = Vector2(65, 717)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_ux88n")
