@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjgnb0mqnqadw"
-path="res://.godot/imported/standing_to_crouch.png-ef877c9f921bf9a8fd0814b5c81bbc4a.ctex"
+uid="uid://c1nhfkhk316wi"
+path="res://.godot/imported/White_Sumo_Cat_General_Tilesheet.png-5be1af83b2d9f129955605453fa9b415.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprite/standing_to_crouch.png"
-dest_files=["res://.godot/imported/standing_to_crouch.png-ef877c9f921bf9a8fd0814b5c81bbc4a.ctex"]
+source_file="res://Assets/Sprite/White_Sumo_Cat_General_Tilesheet.png"
+dest_files=["res://.godot/imported/White_Sumo_Cat_General_Tilesheet.png-5be1af83b2d9f129955605453fa9b415.ctex"]
 
 [params]
 
