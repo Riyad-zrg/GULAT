@@ -6,6 +6,7 @@
 [node name="World" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.36, 1.36)
 
 [node name="FightZone" type="Node" parent="."]
 
@@ -33,4 +34,5 @@ position = Vector2(-300, 75)
 [node name="Timer" type="Timer" parent="FightZone"]
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_go701")]
-position = Vector2(-16, -38)
+position = Vector2(-18, -54)
+scale = Vector2(1.4, 1.4)

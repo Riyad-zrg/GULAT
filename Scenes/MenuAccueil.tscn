@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://rdtcvd4lc5cd" path="res://Assets/img/fondmenu.png" id="1_5pqkb"]
 [ext_resource type="FontFile" uid="uid://b8v3ortvr82hc" path="res://Assets/oriental_chicken/Oriental Chicken.ttf" id="1_hkhis"]
-[ext_resource type="Script" uid="uid://ct4r4ng8pj70i" path="res://Scenes/menu_accueil.gd" id="1_mmkeh"]
+[ext_resource type="Script" uid="uid://ct4r4ng8pj70i" path="res://Scripts/menu_accueil.gd" id="1_mmkeh"]
 [ext_resource type="Texture2D" uid="uid://dm6nhp5mxtyvw" path="res://Assets/img/paramBouton.png" id="4_mmkeh"]
 [ext_resource type="Texture2D" uid="uid://b4niu148qcikk" path="res://Assets/img/Bouton.png" id="5_5csof"]
 [ext_resource type="PackedScene" uid="uid://5w25h3xnkrxk" path="res://Scenes/MenuParam.tscn" id="5_ux88n"]
@@ -42,7 +42,7 @@ metadata/_edit_use_anchors_ = true
 [node name="ButtonQuit" type="Button" parent="CanvasLayer/Panel"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.05483026
+anchor_left = -0.054830287
 anchor_top = 0.12135176
 anchor_right = -0.054830287
 anchor_bottom = 0.12135176
@@ -64,7 +64,7 @@ metadata/_edit_use_anchors_ = true
 custom_minimum_size = Vector2(10, 50)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.05570058
+anchor_left = -0.055700608
 anchor_top = -0.15975423
 anchor_right = -0.055700608
 anchor_bottom = -0.15975423
