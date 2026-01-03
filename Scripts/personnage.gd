@@ -7,6 +7,14 @@ const GRAVITY := 600.0
 @onready var col_stand: CollisionShape2D = $CollisionStand
 @onready var col_crouch: CollisionShape2D = $CollisionCrouch
 
+
+# --- Endurance ---
+var stamina: float = 100.0
+const STAMINA_MAX := 100.0
+const STAMINA_PUSH_COST := 25.0
+const STAMINA_CROUCH_DRAIN := 20.0
+const STAMINA_REGEN := 15.0
+
 # --- États ---
 var is_crouching := false
 var is_pushing := false
@@ -30,6 +38,7 @@ func _ready() -> void:
 	sprite.sprite_frames.set_animation_loop("standing_to_crouch", false)
 
 func _physics_process(delta: float) -> void:
+	_handle_stamina(delta)
 	_handle_gravity(delta)
 	_handle_input()
 	move_and_slide()
@@ -108,11 +117,17 @@ func _update_animation() -> void:
 # ACTIONS
 # --------------------
 func _start_push() -> void:
+	if stamina < STAMINA_PUSH_COST:
+		return
+	stamina -= STAMINA_PUSH_COST
 	is_pushing = true
 	velocity.x = 0
 	sprite.play("push")
 
+
 func _start_crouch() -> void:
+	if stamina <= 0:
+		return
 	is_crouching = true
 	crouch_transition_done = false
 	velocity.x = 0
@@ -134,3 +149,16 @@ func _stop_crouch() -> void:
 func _is_last_frame(anim_name: String) -> bool:
 	var last_frame = sprite.sprite_frames.get_frame_count(anim_name) - 1
 	return sprite.frame == last_frame
+
+# --------------------
+# ENDURANCE
+# --------------------
+func _handle_stamina(delta: float) -> void:
+	if is_crouching:
+		stamina -= STAMINA_CROUCH_DRAIN * delta
+		if stamina <= 0:
+			stamina = 0
+			_stop_crouch()
+	elif abs(velocity.x) > 1 or velocity == Vector2.ZERO:
+		stamina += STAMINA_REGEN * delta
+	stamina = clamp(stamina, 0.0, STAMINA_MAX)
