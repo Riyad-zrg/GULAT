@@ -57,8 +57,6 @@ func _handle_input() -> void:
 
 	var dir := Input.get_axis("ui_left", "ui_right")
 	velocity.x = dir * SPEED
-	if abs(dir) > 0.1:
-		sprite.flip_h = dir < 0
 
 # --------------------
 # GRAVITÉ
