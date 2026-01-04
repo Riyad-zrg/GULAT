@@ -1,17 +1,116 @@
-[gd_scene load_steps=4 format=3 uid="uid://cr7rkdhi3jl7m"]
+[gd_scene load_steps=10 format=3 uid="uid://cr7rkdhi3jl7m"]
 
 [ext_resource type="Texture2D" uid="uid://bus3ifxkfakkj" path="res://Assets/test_tile.png" id="1_ejvlm"]
+[ext_resource type="Texture2D" uid="uid://dsd1qp1n3yxx5" path="res://Assets/test_tile_broken1.png" id="3_0oua7"]
+[ext_resource type="Texture2D" uid="uid://draollgox5v1e" path="res://Assets/test_tile_broken2.png" id="4_bdpiq"]
+[ext_resource type="Texture2D" uid="uid://f86yfyvs50wo" path="res://Assets/test_tile_broken_piece.png" id="5_0oua7"]
+[ext_resource type="Texture2D" uid="uid://bvk36ivoadcax" path="res://Assets/test_tile_broken3.png" id="5_rmct2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4y8i6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2ncw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ejvlm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0oua7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bdpiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rmct2")
+}],
+"loop": true,
+"name": &"break1",
+"speed": 0.4
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ejvlm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0oua7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bdpiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rmct2")
+}],
+"loop": true,
+"name": &"break2",
+"speed": 0.2
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ejvlm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0oua7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bdpiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rmct2")
+}],
+"loop": true,
+"name": &"break3",
+"speed": 0.1
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ejvlm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0oua7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bdpiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rmct2")
+}],
+"loop": false,
+"name": &"default",
+"speed": 0.5
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hijrs"]
 size = Vector2(100, 150)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0oua7"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+angle_min = -44.99999
+angle_max = 45.00001
+spread = 128.0
+flatness = 0.5
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+
 [node name="FightZoneTile" type="StaticBody2D"]
 physics_material_override = SubResource("PhysicsMaterial_4y8i6")
 
-[node name="TestTile" type="Sprite2D" parent="."]
+[node name="TestTile" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_b2ncw")
+animation = &"break1"
+
+[node name="TestTileOld" type="Sprite2D" parent="."]
+visible = false
 texture = ExtResource("1_ejvlm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_hijrs")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 3
+texture = ExtResource("5_0oua7")
+one_shot = true
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_0oua7")
