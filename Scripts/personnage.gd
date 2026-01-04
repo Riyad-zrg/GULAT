@@ -51,13 +51,14 @@ func _physics_process(delta: float) -> void:
 # --------------------
 func _handle_input() -> void:
 	# --- CROUCH ---
-	if Input.is_action_just_pressed("ui_down") and not is_crouching:
+	if Input.is_action_just_pressed("p1_down") and not is_crouching:
 		_start_crouch()
-	elif Input.is_action_just_released("ui_down") and is_crouching:
+	elif Input.is_action_just_released("p1_down") and is_crouching:
 		_stop_crouch()
 
+
 	# --- PUSH ---
-	if Input.is_action_just_pressed("ui_up") and not is_crouching and not is_pushing:
+	if Input.is_action_just_pressed("p1_up") and not is_crouching and not is_pushing:
 		_start_push()
 		return
 
@@ -66,7 +67,7 @@ func _handle_input() -> void:
 		velocity.x = 0
 		return
 
-	var dir := Input.get_axis("ui_left", "ui_right")
+	var dir := Input.get_axis("p1_left", "p1_right")
 	velocity.x = dir * SPEED
 
 # --------------------

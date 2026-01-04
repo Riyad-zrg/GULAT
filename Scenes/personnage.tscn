@@ -264,9 +264,7 @@ script = ExtResource("1_f3wt4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5k63t")
-animation = &"standing_to_crouch"
-frame = 3
-frame_progress = 1.0
+animation = &"crouch"
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
