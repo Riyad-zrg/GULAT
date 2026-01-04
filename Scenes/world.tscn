@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://bqtqnw47xy7u4"]
+[gd_scene load_steps=5 format=3 uid="uid://bqtqnw47xy7u4"]
 
 [ext_resource type="PackedScene" uid="uid://cr7rkdhi3jl7m" path="res://Scenes/fight_zone.tscn" id="1_a02cp"]
 [ext_resource type="PackedScene" uid="uid://dnlv8ry5jiplp" path="res://Scenes/personnage.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://denw3cnekw30r" path="res://Scenes/GUI.tscn" id="3_5a7ea"]
+[ext_resource type="Script" uid="uid://dtpuh7vpgh0jk" path="res://Scripts/gui.gd" id="4_8j60k"]
 
 [node name="World" type="Node2D"]
 
@@ -33,6 +35,14 @@ position = Vector2(-300, 75)
 
 [node name="Timer" type="Timer" parent="FightZone"]
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("2_go701")]
+[node name="Personnage" parent="." instance=ExtResource("2_go701")]
 position = Vector2(-18, -54)
 scale = Vector2(1.4, 1.4)
+
+[node name="GUI" parent="." instance=ExtResource("3_5a7ea")]
+offset = Vector2(-410, -230)
+transform = Transform2D(1, 0, 0, 1, -410, -230)
+follow_viewport_enabled = true
+script = ExtResource("4_8j60k")
+
+[connection signal="stamina_changed" from="Personnage" to="GUI" method="_on_personnage_stamina_changed"]

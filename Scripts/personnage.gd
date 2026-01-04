@@ -7,6 +7,8 @@ const GRAVITY := 600.0
 @onready var col_stand: CollisionShape2D = $CollisionStand
 @onready var col_crouch: CollisionShape2D = $CollisionCrouch
 
+signal stamina_changed(stamina)
+
 
 # --- Endurance ---
 var stamina: float = 100.0
@@ -156,9 +158,11 @@ func _is_last_frame(anim_name: String) -> bool:
 func _handle_stamina(delta: float) -> void:
 	if is_crouching:
 		stamina -= STAMINA_CROUCH_DRAIN * delta
+		emit_signal("stamina_changed",stamina)
 		if stamina <= 0:
 			stamina = 0
 			_stop_crouch()
 	elif abs(velocity.x) > 1 or velocity == Vector2.ZERO:
 		stamina += STAMINA_REGEN * delta
+		emit_signal("stamina_changed",stamina)
 	stamina = clamp(stamina, 0.0, STAMINA_MAX)
