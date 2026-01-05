@@ -37,10 +37,10 @@ Ouvrez ensuite le projet avec **Godot 4.5.1** et lancez-le depuis l’éditeur.
 
 ## 👥 Membres de l'équipe
 
-- Riyad
-- Killyan
-- Emre
-- Adrien
+- ZERROUGUI Riyad
+- LEBEGUE Killyan
+- YURTTAS Emre
+- CADALEN Adrien
 
 ---
 
