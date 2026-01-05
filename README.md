@@ -14,7 +14,7 @@ Ouvrez ensuite le projet avec l'application **Godot** et lancez-le depuis l’é
 
 ## 🎨 Graphismes
 
-L’intégralité des **tilesets** et des **personnages** a été **dessinée et animée par l’équipe** à l’aide du logiciel **Aseprite**, spécialisé dans le pixel art et l’animation 2D.
+L’intégralité des **tilesets** utilisées pour les **personnages** ont été **dessinées et animées par l’équipe** à l’aide du logiciel **Aseprite**, spécialisé dans le pixel art et l’animation 2D.
 
 ---
 
