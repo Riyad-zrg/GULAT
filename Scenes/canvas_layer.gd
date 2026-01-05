@@ -12,6 +12,8 @@ extends CanvasLayer
 var countdown := ["3", "2", "1", "FIGHT!"]
 var index := 0
 
+signal fightStart()
+
 func _ready() -> void:
 	_block_fighters_sure()
 	
@@ -46,6 +48,7 @@ func _on_timer_timeout() -> void:
 	else:
 		countdown_label.visible = false
 		_unblock_fighters_sure()
+		emit_signal("fightStart")
 
 func _block_fighters_sure():
 	if personnage:

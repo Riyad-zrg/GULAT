@@ -8,7 +8,7 @@ signal timer1start()
 signal timer2start()
 signal timer3start()
 
-func _ready() -> void:
+func _on_canvas_layer_fight_start() -> void:
 	timer1.start()
 	emit_signal("timer1start")
 
