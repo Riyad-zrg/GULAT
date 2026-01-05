@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://b8a7gytprrpdj"]
+[gd_scene load_steps=38 format=3 uid="uid://b8a7gytprrpdj"]
 
 [ext_resource type="Script" uid="uid://bfw1xsf1tj2tm" path="res://Scripts/personnage_2.gd" id="1_32305"]
 [ext_resource type="Texture2D" uid="uid://b3g3swtdt5tct" path="res://Assets/Sprite/Black_Sumo_Cat_General_Tilesheet.png" id="2_32305"]
@@ -257,15 +257,19 @@ animations = [{
 size = Vector2(41, 79)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jxp3a"]
-size = Vector2(58, 44)
+size = Vector2(58, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32305"]
+size = Vector2(29, 22)
 
 [node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_32305")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5k63t")
-animation = &"crouch"
-frame_progress = 0.16111445
+animation = &"push"
+frame = 3
+frame_progress = 0.6622676
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -282,6 +286,17 @@ shape = SubResource("RectangleShape2D_heb7p")
 metadata/_edit_lock_ = true
 
 [node name="CollisionCrouch" type="CollisionShape2D" parent="."]
-position = Vector2(-6, 16)
+position = Vector2(-6, 30)
 shape = SubResource("RectangleShape2D_jxp3a")
 metadata/_edit_lock_ = true
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 2
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(-50, 11)
+shape = SubResource("RectangleShape2D_32305")
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_AttackArea_body_entered"]

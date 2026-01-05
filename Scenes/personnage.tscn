@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://dnlv8ry5jiplp"]
+[gd_scene load_steps=41 format=3 uid="uid://dnlv8ry5jiplp"]
 
 [ext_resource type="Script" uid="uid://bedixqqbcmin" path="res://Scripts/personnage.gd" id="1_f3wt4"]
 [ext_resource type="Texture2D" uid="uid://c1nhfkhk316wi" path="res://Assets/Sprite/White_Sumo_Cat_General_Tilesheet.png" id="2_jxp3a"]
@@ -262,12 +262,17 @@ size = Vector2(41, 79)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jxp3a"]
 size = Vector2(58, 44)
 
-[node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5k63t"]
+size = Vector2(29, 22)
+
+[node name="CharacterBody2D2" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_f3wt4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5k63t")
-animation = &"crouch"
+animation = &"push"
+frame = 3
+frame_progress = 0.7632796
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -296,3 +301,14 @@ stream = ExtResource("4_qai3s")
 
 [node name="AudioFall" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_5k63t")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 2
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(48.5, 10)
+shape = SubResource("RectangleShape2D_5k63t")
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_AttackArea_body_entered"]
