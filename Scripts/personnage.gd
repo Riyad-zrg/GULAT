@@ -4,7 +4,7 @@ extends CharacterBody2D
 const SPEED := 250.0
 const GRAVITY := 600.0
 const FALL_THRESHOLD := 200.0
-const HIT_FORCE := 400.0
+const HIT_FORCE := 1200.0
 
 # --- Nodes ---
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -34,7 +34,7 @@ var crouch_transition_done := false
 var push_sound_played := false
 var is_falling := false
 var fall_sound_played := false
-var is_pushed := false # utilisé pour le recul
+var is_pushed := false
 
 func _ready() -> void:
 	# Initialisation des collisions
@@ -62,42 +62,54 @@ func _ready() -> void:
 	audio_fall.stream = load("res://Assets/audio/fall.mp3")
 	add_child(audio_fall)
 
-	# Area d'attaque inactive par défaut
-	attack_area.monitoring = false
-	attack_area.connect("body_entered", Callable(self, "_on_AttackArea_body_entered"))
+	# IMPORTANT: Connecter le signal de l'Area2D
+	if attack_area:
+		attack_area.body_entered.connect(_on_attack_area_body_entered)
+		attack_area.monitoring = false
+	else:
+		print("[", name, "] ERREUR: AttackArea non trouvée!")
 
 func _physics_process(delta: float) -> void:
 	_handle_stamina(delta)
 	_handle_gravity(delta)
 	_handle_fall_detection()
-	_apply_push_recoil(delta) # appliquer recul avant les inputs
+	_apply_push_recoil(delta)
 	_handle_input()
 	move_and_slide()
 	_update_animation()
 
 # --------------------
-# INPUT
+# INPUT (Joueur 1 - p1_*)
 # --------------------
 func _handle_input() -> void:
 	# Accroupir
-	if Input.is_action_just_pressed("p1_down") and not is_crouching:
+	if Input.is_action_just_pressed("p1_down") and not is_crouching and not is_pushed:
 		_start_crouch()
 	elif Input.is_action_just_released("p1_down") and is_crouching:
 		_stop_crouch()
 
 	# Push
-	if Input.is_action_just_pressed("p1_up") and not is_crouching and not is_pushing:
+	if Input.is_action_just_pressed("p1_up") and not is_crouching and not is_pushing and not is_pushed:
 		_start_push()
 		return
 
 	# Déplacement horizontal
-	# Ne pas écraser la vélocité si on subit un recul
 	if (is_crouching or is_pushing or is_standing_up) and not is_pushed:
 		velocity.x = 0
+		return
+	
+	# Empêcher le mouvement si repoussé
+	if is_pushed:
 		return
 
 	var dir := Input.get_axis("p1_left", "p1_right")
 	velocity.x = dir * SPEED
+	
+	# Flip sprite (uniquement pendant le mouvement normal)
+	if dir > 0:
+		sprite.flip_h = false
+	elif dir < 0:
+		sprite.flip_h = true
 
 # --------------------
 # GRAVITÉ
@@ -166,16 +178,27 @@ func _update_animation() -> void:
 # --------------------
 func _start_push() -> void:
 	if stamina < STAMINA_PUSH_COST:
+		print("[", name, "] Pas assez de stamina")
 		return
+	
 	stamina -= STAMINA_PUSH_COST
+	emit_signal("stamina_changed", stamina)
+	
 	is_pushing = true
 	push_sound_played = false
 	velocity.x = 0
 	sprite.play("push")
-	attack_area.monitoring = true
-	# durée de l'attaque
-	await get_tree().create_timer(0.1).timeout
-	attack_area.monitoring = false
+	
+	
+	# Activer la zone d'attaque
+	if attack_area:
+		attack_area.monitoring = true
+	
+	# Désactiver après un court délai
+	await get_tree().create_timer(0.3).timeout
+	
+	if attack_area:
+		attack_area.monitoring = false
 
 func _start_crouch() -> void:
 	if stamina <= 0:
@@ -185,6 +208,9 @@ func _start_crouch() -> void:
 	velocity.x = 0
 	col_stand.disabled = true
 	col_crouch.disabled = false
+	
+	if audio_crouch:
+		audio_crouch.play()
 
 func _stop_crouch() -> void:
 	is_crouching = false
@@ -199,29 +225,56 @@ func _stop_crouch() -> void:
 # --------------------
 func _apply_push_recoil(_delta: float) -> void:
 	if is_pushed:
-		velocity.x *= 0.85 # ralentir progressivement le recul
-		if abs(velocity.x) < 5: # seuil pour stopper
+		velocity.x *= 0.85
+		if abs(velocity.x) < 5:
 			velocity.x = 0
 			is_pushed = false
 
 # --------------------
 # COLLISION ATTACK
 # --------------------
-func _on_AttackArea_body_entered(body: Node) -> void:
-	print("Touché")
+func _on_attack_area_body_entered(body: Node) -> void:
+	
+	# Ignorer si c'est nous-mêmes
 	if body == self:
+		print("[", name, "] C'est nous-mêmes, ignoré")
 		return
-	if body is CharacterBody2D:
-		var target = body
-		if target.is_crouching:
-			return
-		var dir: float = sign(target.global_position.x - global_position.x)
-		if "receive_push" in target:
-			target.receive_push(dir)
+	
+	# Vérifier que c'est un CharacterBody2D (joueur adverse)
+	if not (body is CharacterBody2D):
+		print("[", name, "] Pas un CharacterBody2D")
+		return
+	
+	var target = body
+	print("[", name, "] Target: ", target.name)
+	
+	# Ne pas pousser si l'adversaire est accroupi
+	if "is_crouching" in target and target.is_crouching:
+		print("[", name, "] Adversaire accroupi - push bloqué")
+		return
+	
+	# Calculer la direction du push
+	var push_direction: float = sign(target.global_position.x - global_position.x)
+	
+	# Si l'adversaire est exactement à la même position, utiliser la direction du sprite
+	if push_direction == 0:
+		push_direction = 1 if not sprite.flip_h else -1
+	
+	if target.has_method("receive_push"):
+		target.receive_push(push_direction)
+	else:
+		print("[", name, "] ✗ receive_push n'existe pas")
 
 func receive_push(dir: float) -> void:
 	velocity.x = dir * HIT_FORCE
 	is_pushed = true
+	
+	# Interrompre certaines actions
+	if is_pushing:
+		is_pushing = false
+		sprite.play("idle")
+		if attack_area:
+			attack_area.monitoring = false
 
 # --------------------
 # UTILITAIRES
@@ -243,4 +296,5 @@ func _handle_stamina(delta: float) -> void:
 	elif abs(velocity.x) > 1 or velocity == Vector2.ZERO:
 		stamina += STAMINA_REGEN * delta
 		emit_signal("stamina_changed", stamina)
+	
 	stamina = clamp(stamina, 0.0, STAMINA_MAX)
