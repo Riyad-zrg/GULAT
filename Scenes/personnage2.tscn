@@ -1,8 +1,7 @@
-[gd_scene load_steps=38 format=3 uid="uid://b8a7gytprrpdj"]
+[gd_scene load_steps=37 format=3 uid="uid://b8a7gytprrpdj"]
 
 [ext_resource type="Script" uid="uid://bfw1xsf1tj2tm" path="res://Scripts/personnage_2.gd" id="1_32305"]
 [ext_resource type="Texture2D" uid="uid://b3g3swtdt5tct" path="res://Assets/Sprite/Black_Sumo_Cat_General_Tilesheet.png" id="2_32305"]
-[ext_resource type="AudioStream" uid="uid://dhgnagvtahdm5" path="res://Assets/audio/pousser.mp3" id="3_4kvqn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4kvqn"]
 atlas = ExtResource("2_32305")
@@ -286,6 +285,3 @@ metadata/_edit_lock_ = true
 position = Vector2(-6, 16)
 shape = SubResource("RectangleShape2D_jxp3a")
 metadata/_edit_lock_ = true
-
-[node name="AudioPush" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("3_4kvqn")

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 const SPEED := 250.0
 const GRAVITY := 600.0
+const FALL_THRESHOLD := 200.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var col_stand: CollisionShape2D = $CollisionStand
@@ -9,6 +10,7 @@ const GRAVITY := 600.0
 
 var audio_push: AudioStreamPlayer2D
 var audio_crouch: AudioStreamPlayer2D
+var audio_fall: AudioStreamPlayer2D
 
 signal stamina_changed(stamina)
 
@@ -23,6 +25,8 @@ var is_pushing := false
 var is_standing_up := false
 var crouch_transition_done := false
 var push_sound_played := false
+var is_falling := false
+var fall_sound_played := false
 
 func _ready() -> void:
 	is_crouching = false
@@ -39,16 +43,21 @@ func _ready() -> void:
 	sprite.sprite_frames.set_animation_loop("standing_to_crouch", false)
 	
 	audio_push = AudioStreamPlayer2D.new()
-	audio_push.stream = load("res://Assets/audio/pousser.mp3")
+	audio_push.stream = load("res://Assets/audio/push.mp3")
 	add_child(audio_push)
 	
 	audio_crouch = AudioStreamPlayer2D.new()
-	audio_crouch.stream = load("res://Assets/audio/baisser.mp3")
+	audio_crouch.stream = load("res://Assets/audio/crouch.mp3")
 	add_child(audio_crouch)
+	
+	audio_fall = AudioStreamPlayer2D.new()
+	audio_fall.stream = load("res://Assets/audio/fall.mp3")
+	add_child(audio_fall)
 
 func _physics_process(delta: float) -> void:
 	_handle_stamina(delta)
 	_handle_gravity(delta)
+	_handle_fall_detection()
 	_handle_input()
 	move_and_slide()
 	_update_animation()
@@ -75,6 +84,18 @@ func _handle_gravity(delta: float) -> void:
 		velocity.y += GRAVITY * delta
 	else:
 		velocity.y = 0
+		is_falling = false
+		fall_sound_played = false
+
+func _handle_fall_detection() -> void:
+	if not is_on_floor() and velocity.y > FALL_THRESHOLD:
+		if not is_falling:
+			is_falling = true
+		
+		if is_falling and not fall_sound_played:
+			if audio_fall:
+				audio_fall.play()
+			fall_sound_played = true
 
 func _update_animation() -> void:
 	if is_pushing:
