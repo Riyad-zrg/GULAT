@@ -46,7 +46,7 @@ Ouvrez ensuite le projet avec **Godot 4.5.1** et lancez-le depuis l’éditeur.
 
 ## 🎨 Graphismes
 
-L’intégralité des **tilesets** et des **personnages** a été **dessinée et animée par l’équipe** à l’aide du logiciel **Aseprite**, spécialisé dans le pixel art et l’animation 2D.
+L’intégralité des **tilesets** des **personnages** a été **dessinée et animée par l’équipe** à l’aide du logiciel **Aseprite**, spécialisé dans le pixel art et l’animation 2D.
 
 ---
 
