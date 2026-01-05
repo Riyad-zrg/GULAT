@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dbvhn1it5rvw0"]
 
 [ext_resource type="Texture2D" uid="uid://bf0xmt8a1vnam" path="res://Assets/img/menuFin.png" id="1_8bjmm"]
-[ext_resource type="Script" uid="uid://bouvdor14x8ru" path="res://Scenes/menu_end.gd" id="1_gcagb"]
+[ext_resource type="Script" uid="uid://bouvdor14x8ru" path="res://Scripts/menu_end.gd" id="1_gcagb"]
 [ext_resource type="FontFile" uid="uid://b8v3ortvr82hc" path="res://Assets/oriental_chicken/Oriental Chicken.ttf" id="1_xlv3j"]
 [ext_resource type="Texture2D" uid="uid://b4niu148qcikk" path="res://Assets/img/Bouton.png" id="2_f4nlq"]
 

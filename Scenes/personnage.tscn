@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://dnlv8ry5jiplp"]
+[gd_scene load_steps=43 format=3 uid="uid://dnlv8ry5jiplp"]
 
 [ext_resource type="Script" uid="uid://bedixqqbcmin" path="res://Scripts/personnage.gd" id="1_f3wt4"]
 [ext_resource type="Texture2D" uid="uid://c1nhfkhk316wi" path="res://Assets/Sprite/White_Sumo_Cat_General_Tilesheet.png" id="2_jxp3a"]
@@ -73,6 +73,14 @@ region = Rect2(600, 384, 150, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ju1pc"]
 atlas = ExtResource("2_jxp3a")
 region = Rect2(750, 384, 150, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfclk"]
+atlas = ExtResource("2_jxp3a")
+region = Rect2(0, 480, 150, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ao63"]
+atlas = ExtResource("2_jxp3a")
+region = Rect2(150, 480, 150, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0nb88"]
 atlas = ExtResource("2_jxp3a")
@@ -205,6 +213,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_jfclk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ao63")
+}],
+"loop": true,
+"name": &"pushed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_0nb88")
 }, {
 "duration": 1.0,
@@ -270,9 +289,7 @@ script = ExtResource("1_f3wt4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5k63t")
-animation = &"push"
-frame = 3
-frame_progress = 0.7632796
+animation = &"pushed"
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
