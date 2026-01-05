@@ -64,11 +64,12 @@ wait_time = 30.0
 one_shot = true
 
 [node name="Personnage" parent="." instance=ExtResource("2_go701")]
-position = Vector2(-250.99998, -63)
+position = Vector2(-250, -52)
 scale = Vector2(1.4, 1.4)
 
 [node name="personnage2" parent="." instance=ExtResource("5_fo5ed")]
-position = Vector2(249, -42)
+position = Vector2(250, -52)
+scale = Vector2(1.4, 1.4)
 
 [node name="GUI" parent="." instance=ExtResource("3_5a7ea")]
 offset = Vector2(-410, -230)
