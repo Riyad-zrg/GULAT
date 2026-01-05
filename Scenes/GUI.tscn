@@ -26,3 +26,22 @@ offset_top = 1.0
 offset_right = 116.0
 offset_bottom = 24.0
 text = "100"
+
+[node name="StaminaBar2" type="ProgressBar" parent="."]
+offset_left = 492.0
+offset_top = 5.0
+offset_right = 695.0
+offset_bottom = 32.0
+theme_override_styles/background = SubResource("StyleBoxFlat_jbthi")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5j4t3")
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="StaminaBar2"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 1.0
+offset_right = 116.0
+offset_bottom = 24.0
+text = "100"

@@ -1,14 +1,13 @@
-[gd_scene load_steps=16 format=3 uid="uid://bqtqnw47xy7u4"]
+[gd_scene load_steps=15 format=3 uid="uid://bqtqnw47xy7u4"]
 
 [ext_resource type="PackedScene" uid="uid://cr7rkdhi3jl7m" path="res://Scenes/fight_zone.tscn" id="1_a02cp"]
-[ext_resource type="Script" uid="uid://b2wpln20pkhy0" path="res://Scenes/world.gd" id="1_o06y3"]
+[ext_resource type="Script" path="res://Scenes/world.gd" id="1_o06y3"]
 [ext_resource type="PackedScene" uid="uid://dnlv8ry5jiplp" path="res://Scenes/personnage.tscn" id="2_go701"]
-[ext_resource type="Script" uid="uid://d0hobvojuyd2v" path="res://Scripts/fight_zone_group.gd" id="2_kn0ld"]
 [ext_resource type="PackedScene" uid="uid://denw3cnekw30r" path="res://Scenes/GUI.tscn" id="3_5a7ea"]
-[ext_resource type="Script" uid="uid://cjw4gaj2ndq0" path="res://Scripts/fight_zone_wave2.gd" id="4_5v1tr"]
+[ext_resource type="Script" path="res://Scripts/fight_zone_wave2.gd" id="4_5v1tr"]
 [ext_resource type="Script" uid="uid://dtpuh7vpgh0jk" path="res://Scripts/gui.gd" id="4_8j60k"]
-[ext_resource type="Script" uid="uid://dt7aq7uwhf8td" path="res://Scripts/fight_zone_wave1.gd" id="4_k7acu"]
-[ext_resource type="Script" uid="uid://ds54ifq3iicnf" path="res://Scripts/fight_zone_wave3.gd" id="5_5v1tr"]
+[ext_resource type="Script" path="res://Scripts/fight_zone_wave1.gd" id="4_k7acu"]
+[ext_resource type="Script" path="res://Scripts/fight_zone_wave3.gd" id="5_5v1tr"]
 [ext_resource type="PackedScene" uid="uid://b8a7gytprrpdj" path="res://Scenes/personnage2.tscn" id="5_fo5ed"]
 [ext_resource type="AudioStream" uid="uid://5fy13suy2q1i" path="res://Assets/audio/ingame.mp3" id="7_k7acu"]
 [ext_resource type="FontFile" uid="uid://b8v3ortvr82hc" path="res://Assets/oriental_chicken/Oriental Chicken.ttf" id="8_ikia7"]
@@ -23,7 +22,7 @@ script = ExtResource("1_o06y3")
 zoom = Vector2(1.36, 1.36)
 
 [node name="FightZone" type="Node2D" parent="."]
-script = ExtResource("2_kn0ld")
+script = ExtResource("1_o06y3")
 
 [node name="FightZoneTile" parent="FightZone" instance=ExtResource("1_a02cp")]
 position = Vector2(300, 75)
@@ -68,14 +67,14 @@ one_shot = true
 position = Vector2(-250.99998, -63)
 scale = Vector2(1.4, 1.4)
 
+[node name="personnage2" parent="." instance=ExtResource("5_fo5ed")]
+position = Vector2(249, -42)
+
 [node name="GUI" parent="." instance=ExtResource("3_5a7ea")]
 offset = Vector2(-410, -230)
 transform = Transform2D(1, 0, 0, 1, -410, -230)
 follow_viewport_enabled = true
 script = ExtResource("4_8j60k")
-
-[node name="personnage2" parent="." instance=ExtResource("5_fo5ed")]
-position = Vector2(249, -42)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 script = ExtResource("8_k7acu")
@@ -112,12 +111,6 @@ stream = ExtResource("10_ikia7")
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
 
-[connection signal="timer1start" from="FightZone" to="FightZone/FightZoneTile" method="_on_fight_zone_timer_1_start"]
-[connection signal="timer1start" from="FightZone" to="FightZone/FightZoneTile7" method="_on_fight_zone_timer_1_start"]
-[connection signal="timer2start" from="FightZone" to="FightZone/FightZoneTile2" method="_on_fight_zone_timer_2_start"]
-[connection signal="timer2start" from="FightZone" to="FightZone/FightZoneTile6" method="_on_fight_zone_timer_2_start"]
-[connection signal="timer3start" from="FightZone" to="FightZone/FightZoneTile3" method="_on_fight_zone_timer_3_start"]
-[connection signal="timer3start" from="FightZone" to="FightZone/FightZoneTile5" method="_on_fight_zone_timer_3_start"]
 [connection signal="timeout" from="FightZone/FightTimer1" to="FightZone" method="_on_fight_timer_1_timeout"]
 [connection signal="timeout" from="FightZone/FightTimer1" to="FightZone/FightZoneTile" method="_on_fight_timer_1_timeout"]
 [connection signal="timeout" from="FightZone/FightTimer1" to="FightZone/FightZoneTile7" method="_on_fight_timer_1_timeout"]
@@ -127,4 +120,3 @@ one_shot = true
 [connection signal="timeout" from="FightZone/FightTimer3" to="FightZone/FightZoneTile3" method="_on_fight_timer_3_timeout"]
 [connection signal="timeout" from="FightZone/FightTimer3" to="FightZone/FightZoneTile5" method="_on_fight_timer_3_timeout"]
 [connection signal="stamina_changed" from="Personnage" to="GUI" method="_on_personnage_stamina_changed"]
-[connection signal="fightStart" from="CanvasLayer" to="FightZone" method="_on_canvas_layer_fight_start"]
