@@ -1,10 +1,12 @@
-[gd_scene load_steps=9 format=3 uid="uid://5w25h3xnkrxk"]
+[gd_scene load_steps=13 format=3 uid="uid://5w25h3xnkrxk"]
 
 [ext_resource type="FontFile" uid="uid://b8v3ortvr82hc" path="res://Assets/oriental_chicken/Oriental Chicken.ttf" id="1_pbgqb"]
 [ext_resource type="Script" uid="uid://d21lfrtkstpax" path="res://Scripts/menu_param.gd" id="1_xextn"]
 [ext_resource type="Texture2D" uid="uid://h1b4g6hncka6" path="res://Assets/img/menuparam.png" id="2_xextn"]
 [ext_resource type="Texture2D" uid="uid://b4niu148qcikk" path="res://Assets/img/Bouton.png" id="4_lbj3v"]
 [ext_resource type="Texture2D" uid="uid://bx8hus8lv64r1" path="res://Assets/img/fermer.png" id="4_xextn"]
+[ext_resource type="Texture2D" uid="uid://b6tr0q7hgqhdj" path="res://Assets/img/wasd.png" id="6_f0ndq"]
+[ext_resource type="Texture2D" uid="uid://5u03bw7jvgj0" path="res://Assets/img/fleche.png" id="7_h3l8d"]
 
 [sub_resource type="Theme" id="Theme_7duuf"]
 default_font = ExtResource("1_pbgqb")
@@ -15,6 +17,13 @@ texture = ExtResource("2_xextn")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f0ndq"]
 draw_center = false
+
+[sub_resource type="Theme" id="Theme_lbj3v"]
+default_font = ExtResource("1_pbgqb")
+default_font_size = 50
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f0ndq"]
+texture = ExtResource("2_xextn")
 
 [node name="MenuParam" type="Node2D"]
 script = ExtResource("1_xextn")
@@ -76,3 +85,64 @@ scale = Vector2(1.2, 1.2)
 focus_mode = 0
 icon = ExtResource("4_xextn")
 flat = true
+
+[node name="PanelCommandes" type="Panel" parent="CanvasLayer"]
+offset_left = -2.0
+offset_top = -185.0
+offset_right = 1156.0
+offset_bottom = 691.0
+theme = SubResource("Theme_lbj3v")
+theme_override_styles/panel = SubResource("StyleBoxTexture_f0ndq")
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelCommandes"]
+layout_mode = 0
+offset_left = 445.0
+offset_top = 282.0
+offset_right = 708.0
+offset_bottom = 333.0
+text = "Commandes"
+
+[node name="ButtonRetour" type="Button" parent="CanvasLayer/PanelCommandes"]
+layout_mode = 0
+offset_left = 715.0001
+offset_top = 230.99998
+offset_right = 808.0001
+offset_bottom = 320.0
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+icon = ExtResource("4_xextn")
+flat = true
+
+[node name="Label2" type="Label" parent="CanvasLayer/PanelCommandes"]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 381.0
+offset_right = 666.0
+offset_bottom = 432.0
+text = "Joueur 1"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelCommandes"]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 455.0
+offset_right = 755.0
+offset_bottom = 519.0
+texture = ExtResource("6_f0ndq")
+expand_mode = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer/PanelCommandes"]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 542.0
+offset_right = 684.0
+offset_bottom = 593.0
+text = "Joueur 2"
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/PanelCommandes"]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 612.0
+offset_right = 758.0
+offset_bottom = 678.0
+texture = ExtResource("7_h3l8d")
+expand_mode = 1
