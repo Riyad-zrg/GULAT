@@ -12,6 +12,8 @@ Chaque joueur incarne un **sumo chat**. L’objectif est simple : **pousser son 
 
 Les affrontements reposent sur le positionnement, le timing des attaques et l’esquive.
 
+Chaque personnage possède une **barre d’endurance** qui **détermine les actions qu’il peut effectuer** : lorsqu’elle est vide, il ne peut plus **frapper** ni **s’accroupir**, car ces actions consomment de l’endurance.
+
 ### 🎮 Contrôles
 
 **Chat blanc** :
