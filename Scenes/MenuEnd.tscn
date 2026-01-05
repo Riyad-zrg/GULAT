@@ -41,13 +41,12 @@ text = "GAME OVER !"
 
 [node name="Label" type="Label" parent="CanvasLayer/Panel/Label"]
 layout_mode = 0
-offset_left = 10.0
+offset_left = -48.0
 offset_top = 220.0
-offset_right = 663.0
+offset_right = 605.0
 offset_bottom = 321.0
 theme_override_colors/font_color = Color(0.7058824, 0.61960787, 0.13333334, 1)
 theme_override_font_sizes/font_size = 100
-text = "Joeur 1 Gagne"
 
 [node name="ButtonRejouer" type="Button" parent="CanvasLayer/Panel"]
 layout_mode = 0
