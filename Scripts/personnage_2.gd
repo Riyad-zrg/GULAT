@@ -37,6 +37,7 @@ var fall_sound_played := false
 var is_pushed := false
 
 func _ready() -> void:
+	sprite.sprite_frames.set_animation_loop("pushed", false)
 	col_stand.disabled = false
 	col_crouch.disabled = true
 	sprite.play("idle")
@@ -119,6 +120,11 @@ func _handle_fall_detection() -> void:
 # ANIMATIONS
 # --------------------
 func _update_animation() -> void:
+	if is_pushed:
+		if velocity.x == 0:
+			sprite.play("idle")
+		return
+
 	if is_pushing:
 		var total_frames = sprite.sprite_frames.get_frame_count("push")
 		var trigger_frame = int(total_frames * 0.6)
@@ -239,14 +245,20 @@ func _on_attack_area_body_entered(body: Node) -> void:
 		target.receive_push(push_direction)
 
 func receive_push(dir: float) -> void:
-	velocity.x = dir * HIT_FORCE
 	is_pushed = true
-	
-	if is_pushing:
-		is_pushing = false
-		sprite.play("idle")
-		if attack_area:
-			attack_area.monitoring = false
+	velocity.x = dir * HIT_FORCE
+
+	# Annuler tous les autres états
+	is_pushing = false
+	is_crouching = false
+	is_standing_up = false
+	crouch_transition_done = false
+
+	if attack_area:
+		attack_area.monitoring = false
+
+	sprite.play("pushed")
+
 
 # --------------------
 # UTILITAIRES
