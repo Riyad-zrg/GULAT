@@ -7,6 +7,7 @@ const GRAVITY := 600.0
 @onready var col_stand: CollisionShape2D = $CollisionStand
 @onready var col_crouch: CollisionShape2D = $CollisionCrouch
 @onready var audio_push: AudioStreamPlayer2D = $AudioPush
+@onready var audio_crouch: AudioStreamPlayer2D = $AudioCrouch
 
 signal stamina_changed(stamina)
 
@@ -26,18 +27,21 @@ func _ready() -> void:
 	is_crouching = false
 	is_standing_up = false
 	crouch_transition_done = false
-
+	
 	col_stand.disabled = false
 	col_crouch.disabled = true
-
+	
 	sprite.play("idle")
-
+	
 	sprite.sprite_frames.set_animation_loop("push", false)
 	sprite.sprite_frames.set_animation_loop("crouch_to_standing", false)
 	sprite.sprite_frames.set_animation_loop("standing_to_crouch", false)
 	
 	if audio_push:
 		audio_push.stream = load("res://Assets/audio/pousser.mp3")
+	
+	if audio_crouch:
+		audio_crouch.stream = load("res://Assets/audio/baisser.mp3")
 
 func _physics_process(delta: float) -> void:
 	_handle_stamina(delta)
@@ -51,15 +55,15 @@ func _handle_input() -> void:
 		_start_crouch()
 	elif Input.is_action_just_released("p1_down") and is_crouching:
 		_stop_crouch()
-
+	
 	if Input.is_action_just_pressed("p1_up") and not is_crouching and not is_pushing:
 		_start_push()
 		return
-
+	
 	if is_crouching or is_pushing or is_standing_up:
 		velocity.x = 0
 		return
-
+	
 	var dir := Input.get_axis("p1_left", "p1_right")
 	velocity.x = dir * SPEED
 
@@ -84,13 +88,13 @@ func _update_animation() -> void:
 			push_sound_played = false
 			sprite.play("idle")
 		return
-
+	
 	if is_standing_up:
 		if _is_last_frame("crouch_to_standing"):
 			is_standing_up = false
 			sprite.play("idle")
 		return
-
+	
 	if is_crouching:
 		if not crouch_transition_done:
 			if sprite.animation != "standing_to_crouch":
@@ -99,7 +103,7 @@ func _update_animation() -> void:
 				crouch_transition_done = true
 				sprite.play("crouch")
 		return
-
+	
 	if abs(velocity.x) > 1:
 		if sprite.animation != "walk":
 			sprite.play("walk")
@@ -124,6 +128,9 @@ func _start_crouch() -> void:
 	velocity.x = 0
 	col_stand.disabled = true
 	col_crouch.disabled = false
+	
+	if audio_crouch:
+		audio_crouch.play()
 
 func _stop_crouch() -> void:
 	is_crouching = false
