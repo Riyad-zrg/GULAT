@@ -18,4 +18,11 @@ L’intégralité des **tilesets** et des **personnages** a été **dessinée et
 
 ---
 
+## 👥 Membres de l'équipe
+
+- ZERROUGUI Riyad 
+- LEBEGUE Killyan 
+- YURTTAS Emre 
+- CADALEN Adrien
+
 Projet réalisé avec **Godot Engine 4.5.1** dans un cadre pédagogique.
