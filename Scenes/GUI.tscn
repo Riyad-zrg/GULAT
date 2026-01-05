@@ -28,10 +28,10 @@ offset_bottom = 24.0
 text = "100"
 
 [node name="StaminaBar2" type="ProgressBar" parent="."]
-offset_left = 492.0
-offset_top = 5.0
-offset_right = 695.0
-offset_bottom = 32.0
+offset_left = 589.0
+offset_top = 7.0
+offset_right = 792.0
+offset_bottom = 34.0
 theme_override_styles/background = SubResource("StyleBoxFlat_jbthi")
 theme_override_styles/fill = SubResource("StyleBoxFlat_5j4t3")
 step = 1.0
