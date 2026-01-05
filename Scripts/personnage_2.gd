@@ -41,12 +41,10 @@ func _ready() -> void:
 	col_crouch.disabled = true
 	sprite.play("idle")
 
-	# Ne pas boucler certaines animations
 	sprite.sprite_frames.set_animation_loop("push", false)
 	sprite.sprite_frames.set_animation_loop("crouch_to_standing", false)
 	sprite.sprite_frames.set_animation_loop("standing_to_crouch", false)
 
-	# Sons
 	audio_push = AudioStreamPlayer2D.new()
 	audio_push.stream = load("res://Assets/audio/push.mp3")
 	add_child(audio_push)
@@ -59,12 +57,9 @@ func _ready() -> void:
 	audio_fall.stream = load("res://Assets/audio/fall.mp3")
 	add_child(audio_fall)
 
-	# Connecter le signal de l'Area2D
 	if attack_area:
 		attack_area.body_entered.connect(_on_attack_area_body_entered)
 		attack_area.monitoring = false
-	else:
-		print("[", name, "] ERREUR: AttackArea non trouvée!")
 
 func _physics_process(delta: float) -> void:
 	_handle_stamina(delta)
@@ -98,7 +93,6 @@ func _handle_input() -> void:
 	var dir := Input.get_axis("ui_left", "ui_right")
 	velocity.x = dir * SPEED
 
-	# Flip sprite
 	if dir > 0:
 		sprite.flip_h = true
 	elif dir < 0:
@@ -171,28 +165,24 @@ func _update_animation() -> void:
 # --------------------
 func _start_push() -> void:
 	if stamina < STAMINA_PUSH_COST:
-		print("[", name, "] Pas assez de stamina")
 		return
-
+	
 	stamina -= STAMINA_PUSH_COST
 	emit_signal("stamina_changed", stamina)
-
+	
 	is_pushing = true
 	push_sound_played = false
 	velocity.x = 0
 	sprite.play("push")
-
+	
 	if attack_area:
 		attack_area.monitoring = true
-
+	
 	await get_tree().create_timer(0.3).timeout
-
+	
 	if attack_area:
 		attack_area.monitoring = false
 
-# --------------------
-# CROUCH
-# --------------------
 func _start_crouch() -> void:
 	if stamina <= 0:
 		return
@@ -201,6 +191,7 @@ func _start_crouch() -> void:
 	velocity.x = 0
 	col_stand.disabled = true
 	col_crouch.disabled = false
+	
 	if audio_crouch:
 		audio_crouch.play()
 
@@ -226,43 +217,43 @@ func _apply_push_recoil(_delta: float) -> void:
 # COLLISION ATTACK
 # --------------------
 func _on_attack_area_body_entered(body: Node) -> void:
-	
 	if body == self:
-		print("[", name, "] C'est nous-mêmes, ignoré")
 		return
-
+	
 	if not (body is CharacterBody2D):
-		print("[", name, "] Pas un CharacterBody2D")
 		return
-
+	
 	var target = body
 	
 	if "is_crouching" in target and target.is_crouching:
-		print("[", name, "] Adversaire accroupi - push bloqué")
 		return
-
-	var dir: float = sign(target.global_position.x - global_position.x)
-	if dir == 0:
-		dir = -1 if sprite.flip_h else 1
-
+	
+	# Calculer la direction de l'adversaire par rapport à nous
+	var target_direction: float = sign(target.global_position.x - global_position.x)
+	
+	var facing_right: bool = sprite.flip_h
+	var target_is_right: bool = target_direction > 0
+	
+	if facing_right != target_is_right:
+		return
+	
+	var push_direction: float = target_direction
+	if push_direction == 0:
+		push_direction = -1 if sprite.flip_h else 1
+	
 	if target.has_method("receive_push"):
-		target.receive_push(dir)
-	else:
-		print("[", name, "] ✗ receive_push n'existe pas")
+		target.receive_push(push_direction)
 
-# --------------------
-# RECEIVE PUSH
-# --------------------
 func receive_push(dir: float) -> void:
 	velocity.x = dir * HIT_FORCE
 	is_pushed = true
-
+	
 	if is_pushing:
 		is_pushing = false
 		sprite.play("idle")
 		if attack_area:
 			attack_area.monitoring = false
-	
+
 # --------------------
 # UTILITAIRES
 # --------------------
@@ -283,4 +274,5 @@ func _handle_stamina(delta: float) -> void:
 	elif abs(velocity.x) > 1 or velocity == Vector2.ZERO:
 		stamina += STAMINA_REGEN * delta
 		emit_signal("stamina_changed", stamina)
+	
 	stamina = clamp(stamina, 0.0, STAMINA_MAX)
