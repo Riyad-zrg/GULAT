@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://bqtqnw47xy7u4"]
+[gd_scene load_steps=16 format=3 uid="uid://bqtqnw47xy7u4"]
 
 [ext_resource type="PackedScene" uid="uid://cr7rkdhi3jl7m" path="res://Scenes/fight_zone.tscn" id="1_a02cp"]
 [ext_resource type="Script" uid="uid://b2wpln20pkhy0" path="res://Scripts/world.gd" id="1_o06y3"]
 [ext_resource type="PackedScene" uid="uid://dnlv8ry5jiplp" path="res://Scenes/personnage.tscn" id="2_go701"]
+[ext_resource type="Script" uid="uid://d0hobvojuyd2v" path="res://Scripts/fight_zone_group.gd" id="2_kn0ld"]
 [ext_resource type="PackedScene" uid="uid://denw3cnekw30r" path="res://Scenes/GUI.tscn" id="3_5a7ea"]
 [ext_resource type="Script" uid="uid://cjw4gaj2ndq0" path="res://Scripts/fight_zone_wave2.gd" id="4_5v1tr"]
 [ext_resource type="Script" uid="uid://dtpuh7vpgh0jk" path="res://Scripts/gui.gd" id="4_8j60k"]
@@ -22,7 +23,7 @@ script = ExtResource("1_o06y3")
 zoom = Vector2(1.36, 1.36)
 
 [node name="FightZone" type="Node2D" parent="."]
-script = ExtResource("1_o06y3")
+script = ExtResource("2_kn0ld")
 
 [node name="FightZoneTile" parent="FightZone" instance=ExtResource("1_a02cp")]
 position = Vector2(300, 75)
@@ -112,6 +113,12 @@ stream = ExtResource("10_ikia7")
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
 
+[connection signal="timer1start" from="FightZone" to="FightZone/FightZoneTile" method="_on_fight_zone_timer_1_start"]
+[connection signal="timer1start" from="FightZone" to="FightZone/FightZoneTile7" method="_on_fight_zone_timer_1_start"]
+[connection signal="timer2start" from="FightZone" to="FightZone/FightZoneTile2" method="_on_fight_zone_timer_2_start"]
+[connection signal="timer2start" from="FightZone" to="FightZone/FightZoneTile6" method="_on_fight_zone_timer_2_start"]
+[connection signal="timer3start" from="FightZone" to="FightZone/FightZoneTile3" method="_on_fight_zone_timer_3_start"]
+[connection signal="timer3start" from="FightZone" to="FightZone/FightZoneTile5" method="_on_fight_zone_timer_3_start"]
 [connection signal="timeout" from="FightZone/FightTimer1" to="FightZone" method="_on_fight_timer_1_timeout"]
 [connection signal="timeout" from="FightZone/FightTimer1" to="FightZone/FightZoneTile" method="_on_fight_timer_1_timeout"]
 [connection signal="timeout" from="FightZone/FightTimer1" to="FightZone/FightZoneTile7" method="_on_fight_timer_1_timeout"]
@@ -121,3 +128,4 @@ one_shot = true
 [connection signal="timeout" from="FightZone/FightTimer3" to="FightZone/FightZoneTile3" method="_on_fight_timer_3_timeout"]
 [connection signal="timeout" from="FightZone/FightTimer3" to="FightZone/FightZoneTile5" method="_on_fight_timer_3_timeout"]
 [connection signal="stamina_changed" from="Personnage" to="GUI" method="_on_personnage_stamina_changed"]
+[connection signal="fightStart" from="CanvasLayer" to="FightZone" method="_on_canvas_layer_fight_start"]
